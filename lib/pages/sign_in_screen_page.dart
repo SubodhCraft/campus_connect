@@ -1,5 +1,6 @@
 import 'package:campus_connect/pages/dashboard_screen_page.dart';
 import 'package:campus_connect/pages/sign_up_screen_page.dart';
+import 'package:campus_connect/utils/snackbar_display.dart';
 import 'package:campus_connect/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -36,7 +37,18 @@ class _SignInScreenPageState extends State<SignInScreenPage> {
 
   //login function
   void _login() {
-    if (!_globalkey.currentState!.validate()) return;
+    if (!_globalkey.currentState!.validate()) {
+      showMySnackBar(
+        context: context,
+        message: "Please fill in all required fields",
+        color: Colors.red,
+      );
+      return;
+    }
+    showMySnackBar(
+      context: context,
+      message: "Signed in successfully",
+    );
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const DashboardScreenPage()),
@@ -261,10 +273,15 @@ class _SignInScreenPageState extends State<SignInScreenPage> {
                   const SizedBox(height: 24),
 
                   //sign in button
-                  MyButtonWidget(
-                    text: "Sign In",
-                    color: _buttonNavy,
-                    onPressed: _login,
+                  GestureDetector(
+                    onTap: _login,
+                    child: AbsorbPointer(
+                      child: MyButtonWidget(
+                        text: "Sign In",
+                        color: _buttonNavy,
+                        onPressed: () {},
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 16),
 

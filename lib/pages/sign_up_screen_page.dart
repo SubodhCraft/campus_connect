@@ -1,4 +1,5 @@
 import 'package:campus_connect/pages/sign_in_screen_page.dart';
+import 'package:campus_connect/utils/snackbar_display.dart';
 import 'package:campus_connect/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -55,7 +56,18 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
 
   //signup function
   void _signUp() {
-    if (!_globalkey.currentState!.validate()) return;
+    if (!_globalkey.currentState!.validate()) {
+      showMySnackBar(
+        context: context,
+        message: "Please complete all required fields",
+        color: Colors.red,
+      );
+      return;
+    }
+    showMySnackBar(
+      context: context,
+      message: "Account created successfully",
+    );
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const SignInScreenPage()),
@@ -664,10 +676,15 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                   const SizedBox(height: 16),
 
                   //create account button
-                  MyButtonWidget(
-                    text: "Create Account",
-                    color: _buttonNavy,
-                    onPressed: _signUp,
+                  GestureDetector(
+                    onTap: _signUp,
+                    child: AbsorbPointer(
+                      child: MyButtonWidget(
+                        text: "Create Account",
+                        color: _buttonNavy,
+                        onPressed: () {},
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 12),
 
