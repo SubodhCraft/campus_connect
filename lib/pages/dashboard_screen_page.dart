@@ -6,6 +6,15 @@ class DashboardScreenPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+        child: Text(
+          'Dashboard',
+          style: TextStyle(
+            fontSize: 18,
+        )),
+      )
+    ));
   }
 }
