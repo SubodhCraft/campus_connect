@@ -22,6 +22,41 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
 
   @override
   Widget build(BuildContext context) {
+    final dummyItems = const [
+      {
+        'title': 'Engineering Mathematics\nI',
+        'category': 'Books',
+        'condition': 'Like new',
+        'price': 'Rs 350',
+        'image': 'assets/images/engineering_math_i.jpg',
+        'uploader': 'Bikash Maharjan',
+      },
+      {
+        'title': 'Casio fx-991EX\nCalculator',
+        'category': 'Electronics',
+        'condition': 'Good',
+        'price': 'Rs 800',
+        'image': 'assets/images/casio_fx991ex.jpg',
+        'uploader': 'Aastha Sharma',
+      },
+      {
+        'title': 'Engineering Mathematics\nII',
+        'category': 'Books',
+        'condition': 'Like new',
+        'price': 'Rs 350',
+        'image': 'assets/images/engineering_math_ii.jpg',
+        'uploader': 'Pranish Shrestha',
+      },
+      {
+        'title': 'Scientific Calculator',
+        'category': 'Electronics',
+        'condition': 'Good',
+        'price': 'Rs 800',
+        'image': 'assets/images/scientific_calculator.jpg',
+        'uploader': 'Srijana Karki',
+      },
+    ];
+
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -231,7 +266,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
             ),
             const SizedBox(height: 16),
 
-            // Search bar (items/categories below intentionally left empty for DB integration)
+            // Search bar
             TextField(
               controller: _searchController,
               decoration: InputDecoration(
@@ -264,6 +299,123 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                   borderSide: BorderSide(color: _brandBlue),
                 ),
               ),
+            ),
+            const SizedBox(height: 12),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: dummyItems.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                mainAxisExtent: 300,
+              ),
+              itemBuilder: (context, index) {
+                final item = dummyItems[index];
+
+                return Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: const Color(0xFFE5E7EB)),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Container(
+                          width: double.infinity,
+                          color: const Color(0xFFE8EEF4),
+                          child: Image.asset(
+                            item['image']!,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Center(
+                                child: Icon(
+                                  item['category'] == 'Books'
+                                      ? Icons.menu_book_rounded
+                                      : Icons.calculate_rounded,
+                                  size: 56,
+                                  color: const Color(0xFF4A6078),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              item['category']!,
+                              style: const TextStyle(
+                                fontSize: 10,
+                                color: Color(0xFF6B7280),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              item['title']!,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF111827),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              item['condition']!,
+                              style: TextStyle(
+                                fontSize: 10,
+                                color: item['condition'] == 'Like new'
+                                    ? const Color(0xFF16A34A)
+                                    : const Color(0xFF6B7280),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              item['price']!,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            const Text(
+                              'Exchange too',
+                              style: TextStyle(
+                                fontSize: 9,
+                                color: Color(0xFF3B82F6),
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            const Text(
+                              'E Block · 9h ago',
+                              style: TextStyle(
+                                fontSize: 9,
+                                color: Color(0xFF6B7280),
+                              ),
+                            ),
+                            const SizedBox(height: 7),
+                            Text(
+                              item['uploader']!,
+                              style: const TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ],
         ),
