@@ -34,9 +34,7 @@ class _DashboardScreenPageState extends State<DashboardScreenPage> {
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
           color: Colors.white,
-          border: Border(
-            top: BorderSide(color: Color(0xFFE5E7EB), width: 1),
-          ),
+          border: Border(top: BorderSide(color: Color(0xFFE5E7EB), width: 1)),
         ),
         child: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
@@ -47,6 +45,14 @@ class _DashboardScreenPageState extends State<DashboardScreenPage> {
           unselectedItemColor: const Color(0xFF6B7280),
           selectedFontSize: 11,
           unselectedFontSize: 11,
+          selectedLabelStyle: const TextStyle(
+            fontFamily: 'PlusJakartaSansSemiBold',
+            fontWeight: FontWeight.w600,
+          ),
+          unselectedLabelStyle: const TextStyle(
+            fontFamily: 'PlusJakartaSansRegular',
+            fontWeight: FontWeight.w400,
+          ),
           onTap: (index) {
             setState(() {
               _selectedIndex = index;

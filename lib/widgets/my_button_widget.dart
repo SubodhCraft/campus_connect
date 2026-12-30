@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 // import 'package:material_ui/material_ui.dart';
 
 class MyButtonWidget extends StatelessWidget {
@@ -27,9 +28,7 @@ class MyButtonWidget extends StatelessWidget {
           backgroundColor: color,
           foregroundColor: Colors.white,
           elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: .circular(14),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: .circular(14)),
         ),
         onPressed: onPressed,
         child: Row(
@@ -38,6 +37,7 @@ class MyButtonWidget extends StatelessWidget {
             Text(
               text,
               style: const TextStyle(
+                fontFamily: 'PlusJakartaSansSemiBold',
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
               ),

@@ -10,6 +10,7 @@ class ProfileScreenPage extends StatelessWidget {
         child: Text(
           'Profile',
           style: TextStyle(
+            fontFamily: 'PlusJakartaSansSemiBold',
             fontSize: 18,
             fontWeight: FontWeight.w600,
             color: Color(0xFF1F2937),

@@ -46,6 +46,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                   const Text(
                     "CampusConnect",
                     style: TextStyle(
+                      fontFamily: 'PlusJakartaSansSemiBold',
                       fontSize: 32,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFF000000),
@@ -56,6 +57,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                   const Text(
                     "Connect. Exchange. Improve your campus.",
                     style: TextStyle(
+                      fontFamily: 'PlusJakartaSansRegular',
                       fontSize: 15,
                       fontWeight: FontWeight.w400,
                       color: Color(0xFF000000),
@@ -70,6 +72,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
               child: Text(
                 "Exclusively for the Softwarica community",
                 style: TextStyle(
+                  fontFamily: 'PlusJakartaSansRegular',
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
                   color: Color(0xFF1976D2),

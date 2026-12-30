@@ -3,6 +3,7 @@ import 'package:campus_connect/pages/sign_in_screen_page.dart';
 import 'package:campus_connect/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+
 //import 'package:material_ui/material_ui.dart';
 
 class Onboarding1ScreenPage extends StatelessWidget {
@@ -33,6 +34,7 @@ class Onboarding1ScreenPage extends StatelessWidget {
                       const Text(
                         "CampusConnect",
                         style: TextStyle(
+                          fontFamily: 'PlusJakartaSansBold',
                           fontSize: 22,
                           fontWeight: .bold,
                           color: Color(0xFF1A1A1A),
@@ -51,7 +53,11 @@ class Onboarding1ScreenPage extends StatelessWidget {
                     },
                     child: const Text(
                       "Skip",
-                      style: TextStyle(fontSize: 17, color: Color(0xFF1A1A1A)),
+                      style: TextStyle(
+                        fontFamily: 'PlusJakartaSansSemiBold',
+                        fontSize: 17,
+                        color: Color(0xFF1A1A1A),
+                      ),
                     ),
                   ),
                 ],

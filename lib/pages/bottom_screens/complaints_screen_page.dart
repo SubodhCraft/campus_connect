@@ -10,6 +10,7 @@ class ComplaintsScreenPage extends StatelessWidget {
         child: Text(
           'Complaints',
           style: TextStyle(
+            fontFamily: 'PlusJakartaSansSemiBold',
             fontSize: 18,
             fontWeight: FontWeight.w600,
             color: Color(0xFF1F2937),

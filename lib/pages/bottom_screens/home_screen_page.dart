@@ -93,7 +93,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                               ),
                             ),
                             Text(
-                              'COVENTRY UNIVERSITY, SOFTWARICA COLLEGE',
+                              'Coventry University, Softwarica College',
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 9,
@@ -165,6 +165,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
             const Text(
               'Good morning, Subodh',
               style: TextStyle(
+                fontFamily: 'PlusJakartaSansBold',
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
                 color: Color(0xFF111827),
@@ -198,6 +199,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                             Text(
                               'Find what you need.\nImprove what matters.',
                               style: TextStyle(
+                                fontFamily: 'PlusJakartaSansBold',
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
                                 height: 1.25,
@@ -362,6 +364,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                             Text(
                               item['title']!,
                               style: const TextStyle(
+                                fontFamily: 'PlusJakartaSansBold',
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFF111827),
@@ -381,6 +384,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                             Text(
                               item['price']!,
                               style: const TextStyle(
+                                fontFamily: 'PlusJakartaSansBold',
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -405,6 +409,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                             Text(
                               item['uploader']!,
                               style: const TextStyle(
+                                fontFamily: 'PlusJakartaSansSemiBold',
                                 fontSize: 9,
                                 fontWeight: FontWeight.w600,
                               ),

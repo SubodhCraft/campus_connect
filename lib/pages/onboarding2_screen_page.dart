@@ -36,6 +36,7 @@ class Onboarding2ScreenPage extends StatelessWidget {
                       const Text(
                         "CampusConnect",
                         style: TextStyle(
+                          fontFamily: 'PlusJakartaSansBold',
                           fontSize: 22,
                           fontWeight: .bold,
                           color: Color(0xFF1A1A1A),
@@ -74,6 +75,7 @@ class Onboarding2ScreenPage extends StatelessWidget {
                 "MAKE YOUR CAMPUS BETTER",
                 textAlign: TextAlign.center,
                 style: TextStyle(
+                  fontFamily: 'PlusJakartaSansBold',
                   fontSize: 13,
                   fontWeight: .bold,
                   letterSpacing: 1.2,
@@ -85,6 +87,7 @@ class Onboarding2ScreenPage extends StatelessWidget {
                 "Something Needs Attention?",
                 textAlign: TextAlign.center,
                 style: TextStyle(
+                  fontFamily: 'PlusJakartaSansBold',
                   fontSize: 28,
                   fontWeight: .bold,
                   color: _brandBlue,
