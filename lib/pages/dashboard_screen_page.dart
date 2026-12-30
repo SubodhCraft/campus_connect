@@ -3,6 +3,7 @@ import 'package:campus_connect/pages/bottom_screens/home_screen_page.dart';
 import 'package:campus_connect/pages/bottom_screens/message_screen_page.dart';
 import 'package:campus_connect/pages/bottom_screens/profile_screen_page.dart';
 import 'package:campus_connect/pages/bottom_screens/saved_screen_page.dart';
+import 'package:campus_connect/theme/theme_data.dart';
 import 'package:flutter/material.dart';
 
 class DashboardScreenPage extends StatefulWidget {
@@ -16,7 +17,7 @@ class _DashboardScreenPageState extends State<DashboardScreenPage> {
   int _selectedIndex = 0;
 
   final Color _brandBlue = const Color(0xFF1565C0);
-  final Color _pageBg = const Color(0xFFF6F7F9);
+  final Color _pageBg = appPageBackgroundColor;
 
   final List<Widget> _lstBottomScreen = const [
     HomeScreenPage(),
@@ -50,8 +51,8 @@ class _DashboardScreenPageState extends State<DashboardScreenPage> {
             fontWeight: FontWeight.w600,
           ),
           unselectedLabelStyle: const TextStyle(
-            fontFamily: 'PlusJakartaSansRegular',
-            fontWeight: FontWeight.w400,
+            fontFamily: 'PlusJakartaSansMedium',
+            fontWeight: FontWeight.w500,
           ),
           onTap: (index) {
             setState(() {

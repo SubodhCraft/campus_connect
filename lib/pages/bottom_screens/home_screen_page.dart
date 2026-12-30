@@ -99,7 +99,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                                 fontSize: 9,
                                 fontWeight: FontWeight.w600,
                                 letterSpacing: 0.4,
-                                color: Color(0xFF6B7280),
+                                color: Color(0xFF4B5563),
                               ),
                             ),
                           ],
@@ -174,7 +174,11 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
             const SizedBox(height: 4),
             const Text(
               'A little less hassle. A lot more campus life.',
-              style: TextStyle(fontSize: 13, color: Color(0xFF6B7280)),
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+                color: Color(0xFF4B5563),
+              ),
             ),
             const SizedBox(height: 16),
 
@@ -275,11 +279,11 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                 hintText: 'Search for books, electronics, and more...',
                 hintStyle: const TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF6B7280),
+                  color: Color(0xFF4B5563),
                 ),
                 prefixIcon: const Icon(
                   Icons.search,
-                  color: Color(0xFF6B7280),
+                  color: Color(0xFF4B5563),
                   size: 22,
                 ),
                 filled: true,
@@ -356,8 +360,9 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                             Text(
                               item['category']!,
                               style: const TextStyle(
-                                fontSize: 10,
-                                color: Color(0xFF6B7280),
+                                fontSize: 11,
+                                fontWeight: FontWeight.w500,
+                                color: Color(0xFF4B5563),
                               ),
                             ),
                             const SizedBox(height: 6),
@@ -374,10 +379,11 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                             Text(
                               item['condition']!,
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w500,
                                 color: item['condition'] == 'Like new'
                                     ? const Color(0xFF16A34A)
-                                    : const Color(0xFF6B7280),
+                                    : const Color(0xFF4B5563),
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -393,7 +399,8 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                             const Text(
                               'Exchange too',
                               style: TextStyle(
-                                fontSize: 9,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w500,
                                 color: Color(0xFF3B82F6),
                               ),
                             ),
@@ -401,8 +408,9 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                             const Text(
                               'E Block · 9h ago',
                               style: TextStyle(
-                                fontSize: 9,
-                                color: Color(0xFF6B7280),
+                                fontSize: 10,
+                                fontWeight: FontWeight.w500,
+                                color: Color(0xFF4B5563),
                               ),
                             ),
                             const SizedBox(height: 7),
@@ -410,7 +418,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                               item['uploader']!,
                               style: const TextStyle(
                                 fontFamily: 'PlusJakartaSansSemiBold',
-                                fontSize: 9,
+                                fontSize: 10,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),

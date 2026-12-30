@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:campus_connect/pages/onboarding1_screen_page.dart';
+import 'package:campus_connect/theme/theme_data.dart';
 import 'package:flutter/material.dart';
 //import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -28,7 +29,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F7F9),
+      backgroundColor: appPageBackgroundColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -57,9 +58,9 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                   const Text(
                     "Connect. Exchange. Improve your campus.",
                     style: TextStyle(
-                      fontFamily: 'PlusJakartaSansRegular',
+                      fontFamily: 'PlusJakartaSansMedium',
                       fontSize: 15,
-                      fontWeight: FontWeight.w400,
+                      fontWeight: FontWeight.w500,
                       color: Color(0xFF000000),
                     ),
                   ),
@@ -72,9 +73,9 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
               child: Text(
                 "Exclusively for the Softwarica community",
                 style: TextStyle(
-                  fontFamily: 'PlusJakartaSansRegular',
+                  fontFamily: 'PlusJakartaSansMedium',
                   fontSize: 14,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.w500,
                   color: Color(0xFF1976D2),
                 ),
               ),

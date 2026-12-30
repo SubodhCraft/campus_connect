@@ -26,7 +26,6 @@ class _SignInScreenPageState extends State<SignInScreenPage> {
   //colors
   final Color _brandBlue = const Color(0xFF1565C0);
   final Color _buttonNavy = const Color(0xFF284266);
-  // final Color _pageBg = const Color(0xFFF4F5F7);
 
   @override
   void dispose() {
@@ -45,10 +44,7 @@ class _SignInScreenPageState extends State<SignInScreenPage> {
       );
       return;
     }
-    showMySnackBar(
-      context: context,
-      message: "Signed in successfully",
-    );
+    showMySnackBar(context: context, message: "Signed in successfully");
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const DashboardScreenPage()),
@@ -130,11 +126,11 @@ class _SignInScreenPageState extends State<SignInScreenPage> {
                             hintText: "abc@softwarica.edu",
                             hintStyle: const TextStyle(
                               fontSize: 14,
-                              color: Color(0xFF777777),
+                              color: Color(0xFF5B6472),
                             ),
                             prefixIcon: const Icon(
                               Icons.mail_outline,
-                              color: Color(0xFF888888),
+                              color: Color(0xFF666666),
                             ),
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 14,
@@ -180,11 +176,11 @@ class _SignInScreenPageState extends State<SignInScreenPage> {
                             hintText: "Enter your password",
                             hintStyle: const TextStyle(
                               fontSize: 14,
-                              color: Color(0xFF777777),
+                              color: Color(0xFF5B6472),
                             ),
                             prefixIcon: const Icon(
                               Icons.lock_outline,
-                              color: Color(0xFF888888),
+                              color: Color(0xFF666666),
                             ),
                             suffixIcon: IconButton(
                               onPressed: () {

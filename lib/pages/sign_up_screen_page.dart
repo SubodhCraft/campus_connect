@@ -1,4 +1,5 @@
 import 'package:campus_connect/pages/sign_in_screen_page.dart';
+import 'package:campus_connect/theme/theme_data.dart';
 import 'package:campus_connect/utils/snackbar_display.dart';
 import 'package:campus_connect/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +41,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
   //colors
   final Color _brandBlue = const Color(0xFF1565C0);
   final Color _buttonNavy = const Color(0xFF284266);
-  final Color _pageBg = const Color(0xFFF4F5F7);
+  final Color _pageBg = appPageBackgroundColor;
   final Color _bannerBg = const Color(0xFFEAF0F8);
 
   //dispose
@@ -64,10 +65,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
       );
       return;
     }
-    showMySnackBar(
-      context: context,
-      message: "Account created successfully",
-    );
+    showMySnackBar(context: context, message: "Account created successfully");
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const SignInScreenPage()),
@@ -204,7 +202,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                       hintText: "eg. Subodh Raj Pandeya",
                                       hintStyle: const TextStyle(
                                         fontSize: 12,
-                                        color: Color(0xFF777777),
+                                        color: Color(0xFF5B6472),
                                       ),
                                       contentPadding:
                                           const EdgeInsets.symmetric(
@@ -259,7 +257,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                       hintText: "e.g. 240677",
                                       hintStyle: const TextStyle(
                                         fontSize: 12,
-                                        color: Color(0xFF777777),
+                                        color: Color(0xFF5B6472),
                                       ),
                                       contentPadding:
                                           const EdgeInsets.symmetric(
@@ -321,7 +319,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                       "Select Department",
                                       style: TextStyle(
                                         fontSize: 12,
-                                        color: Color(0xFF777777),
+                                        color: Color(0xFF5B6472),
                                       ),
                                     ),
                                     style: const TextStyle(
@@ -398,7 +396,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                       "Select year",
                                       style: TextStyle(
                                         fontSize: 12,
-                                        color: Color(0xFF777777),
+                                        color: Color(0xFF5B6472),
                                       ),
                                     ),
                                     style: const TextStyle(
@@ -485,7 +483,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                             hintText: "abc@softwarica.edu",
                             hintStyle: const TextStyle(
                               fontSize: 13,
-                              color: Color(0xFF777777),
+                              color: Color(0xFF5B6472),
                             ),
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 12,
@@ -542,7 +540,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                       hintText: "Create a password",
                                       hintStyle: const TextStyle(
                                         fontSize: 11,
-                                        color: Color(0xFF777777),
+                                        color: Color(0xFF5B6472),
                                       ),
                                       contentPadding:
                                           const EdgeInsets.symmetric(
@@ -611,7 +609,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                       hintText: "Re-enter password",
                                       hintStyle: const TextStyle(
                                         fontSize: 11,
-                                        color: Color(0xFF777777),
+                                        color: Color(0xFF5B6472),
                                       ),
                                       contentPadding:
                                           const EdgeInsets.symmetric(

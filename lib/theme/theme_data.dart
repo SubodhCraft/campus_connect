@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 
 const _brandBlue = Color(0xFF1565C0);
 const _ink = Color(0xFF111827);
-const _muted = Color(0xFF6B7280);
+const appMutedTextColor = Color(0xFF4B5563);
+const appHintTextColor = Color(0xFF5B6472);
+const appPageBackgroundColor = Color(0xFFEDE7DE);
 
 ThemeData getApplicationTheme() {
   final base = ThemeData(
     useMaterial3: true,
     primaryColor: _brandBlue,
-    scaffoldBackgroundColor: const Color(0xFFF6F7F9),
-    fontFamily: 'PlusJakartaSansRegular',
+    scaffoldBackgroundColor: appPageBackgroundColor,
+    fontFamily: 'PlusJakartaSansMedium',
   );
 
   return base.copyWith(
@@ -55,25 +57,25 @@ ThemeData getApplicationTheme() {
         color: _ink,
       ),
       bodyLarge: TextStyle(
-        fontFamily: 'PlusJakartaSansRegular',
+        fontFamily: 'PlusJakartaSansMedium',
         fontSize: 16,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w500,
         height: 1.5,
         color: _ink,
       ),
       bodyMedium: TextStyle(
-        fontFamily: 'PlusJakartaSansRegular',
+        fontFamily: 'PlusJakartaSansMedium',
         fontSize: 14,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w500,
         height: 1.45,
         color: _ink,
       ),
       bodySmall: TextStyle(
-        fontFamily: 'PlusJakartaSansRegular',
+        fontFamily: 'PlusJakartaSansMedium',
         fontSize: 12,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w500,
         height: 1.4,
-        color: _muted,
+        color: appMutedTextColor,
       ),
       labelLarge: TextStyle(
         fontFamily: 'PlusJakartaSansSemiBold',
@@ -110,14 +112,16 @@ ThemeData getApplicationTheme() {
       filled: true,
       fillColor: Colors.white,
       hintStyle: const TextStyle(
-        fontFamily: 'PlusJakartaSansRegular',
+        fontFamily: 'PlusJakartaSansMedium',
         fontSize: 14,
-        color: _muted,
+        fontWeight: FontWeight.w500,
+        color: appHintTextColor,
       ),
       labelStyle: const TextStyle(
-        fontFamily: 'PlusJakartaSansRegular',
+        fontFamily: 'PlusJakartaSansMedium',
         fontSize: 14,
-        color: _muted,
+        fontWeight: FontWeight.w500,
+        color: appHintTextColor,
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
