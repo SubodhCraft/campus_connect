@@ -3,7 +3,6 @@ import 'package:campus_connect/theme/theme_data.dart';
 import 'package:campus_connect/utils/snackbar_display.dart';
 import 'package:campus_connect/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 class SignUpScreenPage extends StatefulWidget {
   const new({super.key});
@@ -14,7 +13,8 @@ class SignUpScreenPage extends StatefulWidget {
 
 class _SignUpScreenPageState extends State<SignUpScreenPage> {
   //variable declare
-  final TextEditingController fullNameController = TextEditingController();
+  final TextEditingController firstNameController = TextEditingController();
+  final TextEditingController lastNameController = TextEditingController();
   final TextEditingController studentIdController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
@@ -26,15 +26,13 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
   bool isObscureConfirm = true;
 
   String? selectedDepartment;
-  String? selectedYear;
+  String? selectedGender;
 
   final List<String> departments = [
     "BSc (Hons) Computing",
     "BSc (Hons) Ethical Hacking",
     "BSc (Hons) Computer Science with AI",
   ];
-
-  final List<String> years = ["1st Year", "2nd Year", "3rd Year"];
 
   final _gap = const SizedBox(height: 8);
 
@@ -47,7 +45,8 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
   //dispose
   @override
   void dispose() {
-    fullNameController.dispose();
+    firstNameController.dispose();
+    lastNameController.dispose();
     studentIdController.dispose();
     emailController.dispose();
     passwordController.dispose();
@@ -180,7 +179,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                         ),
                         const SizedBox(height: 12),
 
-                        //full name & student id
+                        //first name & last name
                         Row(
                           children: [
                             Expanded(
@@ -188,7 +187,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   const Text(
-                                    "Full Name",
+                                    "First Name",
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: .bold,
@@ -197,9 +196,9 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                   ),
                                   _gap,
                                   TextFormField(
-                                    controller: fullNameController,
+                                    controller: firstNameController,
                                     decoration: InputDecoration(
-                                      hintText: "eg. Subodh Raj Pandeya",
+                                      hintText: "eg. Subodh",
                                       hintStyle: const TextStyle(
                                         fontSize: 12,
                                         color: Color(0xFF5B6472),
@@ -228,7 +227,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                     validator: (value) {
                                       if (value == null ||
                                           value.trim().isEmpty) {
-                                        return "Enter full name";
+                                        return "Enter first name";
                                       }
                                       return null;
                                     },
@@ -242,7 +241,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   const Text(
-                                    "Student ID",
+                                    "Last Name",
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: .bold,
@@ -251,10 +250,9 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                   ),
                                   _gap,
                                   TextFormField(
-                                    controller: studentIdController,
-                                    keyboardType: TextInputType.number,
+                                    controller: lastNameController,
                                     decoration: InputDecoration(
-                                      hintText: "e.g. 240677",
+                                      hintText: "eg. Pandeya",
                                       hintStyle: const TextStyle(
                                         fontSize: 12,
                                         color: Color(0xFF5B6472),
@@ -283,7 +281,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                     validator: (value) {
                                       if (value == null ||
                                           value.trim().isEmpty) {
-                                        return "Enter student ID";
+                                        return "Enter last name";
                                       }
                                       return null;
                                     },
@@ -295,7 +293,58 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                         ),
                         const SizedBox(height: 12),
 
-                        //department & year of study
+                        //student id
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              "Student ID",
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: .bold,
+                                color: Color(0xFF1A1A1A),
+                              ),
+                            ),
+                            _gap,
+                            TextFormField(
+                              controller: studentIdController,
+                              keyboardType: TextInputType.number,
+                              decoration: InputDecoration(
+                                hintText: "e.g. 240677",
+                                hintStyle: const TextStyle(
+                                  fontSize: 12,
+                                  color: Color(0xFF5B6472),
+                                ),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 12,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: .circular(10),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: .circular(10),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xFFD9D9D9),
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: .circular(10),
+                                  borderSide: BorderSide(color: _brandBlue),
+                                ),
+                              ),
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return "Enter student ID";
+                                }
+                                return null;
+                              },
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+
+                        //department
                         Row(
                           children: [
                             Expanded(
@@ -312,7 +361,7 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                   ),
                                   _gap,
                                   DropdownButtonFormField<String>(
-                                    value: selectedDepartment,
+                                    initialValue: selectedDepartment,
                                     isExpanded: true,
                                     icon: const SizedBox.shrink(),
                                     hint: const Text(
@@ -374,84 +423,89 @@ class _SignUpScreenPageState extends State<SignUpScreenPage> {
                                 ],
                               ),
                             ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Text(
-                                    "Year of Study",
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: .bold,
-                                      color: Color(0xFF1A1A1A),
-                                    ),
-                                  ),
-                                  _gap,
-                                  DropdownButtonFormField<String>(
-                                    value: selectedYear,
-                                    isExpanded: true,
-                                    icon: const SizedBox.shrink(),
-                                    hint: const Text(
-                                      "Select year",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: Color(0xFF5B6472),
-                                      ),
-                                    ),
-                                    style: const TextStyle(
-                                      fontSize: 12,
-                                      color: Color(0xFF1A1A1A),
-                                    ),
-                                    decoration: InputDecoration(
-                                      contentPadding:
-                                          const EdgeInsets.symmetric(
-                                            horizontal: 12,
-                                            vertical: 12,
-                                          ),
-                                      border: OutlineInputBorder(
-                                        borderRadius: .circular(10),
-                                      ),
-                                      enabledBorder: OutlineInputBorder(
-                                        borderRadius: .circular(10),
-                                        borderSide: const BorderSide(
-                                          color: Color(0xFFD9D9D9),
-                                        ),
-                                      ),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderRadius: .circular(10),
-                                        borderSide: BorderSide(
-                                          color: _brandBlue,
-                                        ),
-                                      ),
-                                    ),
-                                    items: years
-                                        .map(
-                                          (item) => DropdownMenuItem(
-                                            value: item,
-                                            child: Text(
-                                              item,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ),
-                                        )
-                                        .toList(),
-                                    onChanged: (value) {
-                                      setState(() {
-                                        selectedYear = value;
-                                      });
-                                    },
-                                    validator: (value) {
-                                      if (value == null) {
-                                        return "Select year";
-                                      }
-                                      return null;
-                                    },
-                                  ),
-                                ],
-                              ),
-                            ),
                           ],
+                        ),
+                        const SizedBox(height: 12),
+
+                        //gender
+                        const Text(
+                          "Gender",
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: .bold,
+                            color: Color(0xFF1A1A1A),
+                          ),
+                        ),
+                        _gap,
+                        FormField<String>(
+                          initialValue: selectedGender,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "Select gender";
+                            }
+                            return null;
+                          },
+                          builder: (field) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                RadioGroup<String>(
+                                  groupValue: selectedGender,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedGender = value;
+                                    });
+                                    field.didChange(value);
+                                  },
+                                  child: Row(
+                                    children: [
+                                      for (final gender in [
+                                        "Male",
+                                        "Female",
+                                        "Others",
+                                      ])
+                                        Expanded(
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Radio<String>(
+                                                value: gender,
+                                                activeColor: _brandBlue,
+                                                visualDensity:
+                                                    VisualDensity.compact,
+                                              ),
+                                              Flexible(
+                                                child: Text(
+                                                  gender,
+                                                  style: const TextStyle(
+                                                    fontSize: 12,
+                                                    color: Color(0xFF1A1A1A),
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                                if (field.hasError)
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                      left: 12,
+                                      top: 4,
+                                    ),
+                                    child: Text(
+                                      field.errorText!,
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        color: Colors.red,
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            );
+                          },
                         ),
                         const SizedBox(height: 16),
 
